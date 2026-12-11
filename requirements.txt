@@ -1,3 +1,9 @@
 # 核心功能只依赖 Python 标准库（3.10 及以上）。
 # 串口联调时取消下一行注释并安装 pyserial。
 # pyserial>=3.5
+PyYAML~=6.0.4
+langchain-core~=1.8.4
+langchain-deepseek~=1.2.1
+openai~=3.57.0
+opencv-python~=4.11.0.86
+numpy~=2.5.5
