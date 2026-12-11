@@ -132,3 +132,13 @@ C 端回包：
 ## 当前无法直接互通的原因
 
 C 端 main.c 没有命令行参数，也不读取标准输入，目标坐标被写死，因此 Python 端即使通过进程管道启动它，也无法改变目标点。必须先在 C 端实现指令输入通道，才能进行真实联调。
+
+## 2026-11-26 更新：C 端已内置 TCP 服务
+
+`planner/main.c` 已按上面的改造清单重写，不再需要 Python 桥接：
+
+- 直接在 C 里用 Winsock 监听 9000 端口（`bind 0.0.0.0`，同机和局域网都能连），每条连接收一行目标 JSON，跑 A* 后回一行路径 JSON；
+- 非法目标/坐标越界/障碍物/无路径统一回 `{"path":[],"status":"fail"}`；
+- `data/grid.txt`、`data/path.json` 改成相对路径，并自动在「当前目录 / exe 目录 / exe 上一级目录」查找，换电脑也能跑；
+- `CMakeLists.txt` 增加了 `ws2_32` 链接；`vision/tcp_server.py` 现在只负责用正确工作目录启动 `planner.exe`；
+- 启动方式：先运行 `planner.exe`（或 `python tcp_server.py`），再运行 Python 端 `main.py`。
