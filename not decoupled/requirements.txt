@@ -1,0 +1,25 @@
+# single_file_brain_deepseek.py 运行依赖
+# 安装：pip install -r requirements.txt
+#
+# 环境要求：
+#   Python >= 3.11（langchain-deepseek 1.2.1 的最低要求）
+#   本项目实测环境：Python 3.13.14 + Windows 11
+#
+# 本文件里的 single_file_brain.py / single_file_brain_annotated.py 只需要 PyYAML，
+# single_file_brain_deepseek.py 在此基础上额外需要 langchain-deepseek。
+#
+# 实测使用的间接依赖版本（安装时由 pip 自动解决，仅供排查问题参考）：
+#   langchain-core 1.8.4 / langchain-openai 1.8.5 / openai 3.57.0 / pydantic 2.14.4
+
+# DeepSeek 大模型调用，会自动安装 langchain-core、langchain-openai、openai 等依赖
+langchain-deepseek==1.2.1
+
+# 读取 config.yml 里的地图配置
+PyYAML==6.0.4
+
+# 说明：当前版本没有使用串口；如果以后加回串口功能，把下面这行取消注释即可
+# pyserial>=3.5
+
+# single_file_brain_deepseek_vision.py 额外需要：摄像头/视频采集、鸟瞰透视变换、6x6 栅格和画路径
+opencv-python==4.11.0.86
+numpy>=1.21.2
